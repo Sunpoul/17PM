@@ -459,7 +459,8 @@ a.project-trigger{text-decoration:none}
   --article-measure: 820px;
   --article-wide-measure: 820px;
   --article-figure-measure: 820px;
-  max-width: 1000px;
+  width: 100%;
+  max-width: none;
   margin-inline: auto;
   font-family: Onest, Arial, sans-serif;
 }
