@@ -433,3 +433,23 @@ a.project-trigger{text-decoration:none}
     font-size: 13px;
   }
 }
+
+/* Illustrated author essays */
+.illustrated-article h2 { margin: clamp(36px, 5vw, 72px) 0 20px; padding-top: 20px; border-top: 1px solid var(--line); }
+.illustrated-article figure { margin: 24px 0 30px; }
+.illustrated-article .chapter-art img { padding: 0; border: 0; }
+.illustrated-article figure img { max-height: 1000px; object-fit: contain; }
+.illustrated-article a { color: inherit; text-decoration: underline; text-underline-offset: .15em; }
+.illustrated-article ul { margin: 18px 0; padding-inline-start: 1.4em; list-style: disc; }
+.illustrated-article li + li { margin-top: .5em; }
+.illustrated-article .diagram { background: var(--inset); padding: clamp(12px, 3vw, 24px); border-radius: 12px; font-family: Arial, sans-serif; }
+.illustrated-article .steps { display: grid; gap: 8px; }
+.illustrated-article .steps > div { background: white; padding: 14px; display: flex; gap: 16px; align-items: center; border-radius: 8px; }
+.illustrated-article .steps small { font-weight: bold; color: var(--muted); }
+.illustrated-article .steps > div:last-child, .illustrated-article .compare > div:last-child { background: var(--accent); color: #141414; }
+.illustrated-article .stats, .illustrated-article .compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.illustrated-article .stats > div, .illustrated-article .compare > div { background: white; color: #141414; padding: 16px; border-radius: 8px; }
+.illustrated-article .stats strong { display: block; font-size: clamp(36px, 6vw, 64px); line-height: 1.1; }
+.illustrated-article .compare h3 { font-size: clamp(24px, 4vw, 34px); line-height: 1.1; margin: 10px 0; }
+.illustrated-article .compare p { font-size: 15px; }
+@media (max-width: 480px) { .illustrated-article .stats, .illustrated-article .compare { grid-template-columns: 1fr; } }

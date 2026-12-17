@@ -55,10 +55,12 @@ export default async function ArticlePage({ params }: Props) {
               <p className="blog-article-lead">{article.lead}</p>
               <time className="micro" dateTime={article.date}>{articleDate(article.date)}</time>
               <hr className="blog-article-divider" />
-              <p className="blog-article-credit">
-                Разбор исследования {article.source.name}. Автор оригинала — {article.source.author}.
-                {' '}<a href={article.source.url}>Оригинал на английском</a>
-              </p>
+              {article.source ? (
+                <p className="blog-article-credit">
+                  Разбор исследования {article.source.name}. Автор оригинала — {article.source.author}.
+                  {' '}<a href={article.source.url}>Оригинал на английском</a>
+                </p>
+              ) : <p className="blog-article-credit">{article.author}</p>}
               <ArticleActions title={article.title} url={`https://17pm.ru${articlePath(article.slug)}`} />
             </header>
             <figure>
@@ -66,17 +68,19 @@ export default async function ArticlePage({ params }: Props) {
                 width={article.coverWidth} height={article.coverHeight} fetchPriority="high" />
               <figcaption>
                 {article.coverCredit}{' '}
-                <a href={article.coverSourceUrl || article.source.url}>Оригинал изображения</a>
+                {article.source && <a href={article.coverSourceUrl || article.source.url}>Оригинал изображения</a>}
               </figcaption>
             </figure>
-            <div className="blog-article-body">
+            {article.bodyHtml ? (
+              <div className="blog-article-body illustrated-article" dangerouslySetInnerHTML={{ __html: article.bodyHtml }} />
+            ) : <div className="blog-article-body">
               {article.sections.map(section => (
                 <section key={section.title}>
                   <h2>{section.title}</h2>
                   {section.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
                 </section>
               ))}
-            </div>
+            </div>}
           </article>
         </main>
       </div>
